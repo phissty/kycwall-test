@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<p><b>Email:</b> {{user.email}}</p>
+
+<p><b>KYC Status:</b> {{user.kyc_status}}</p>
+
+<a href="/verify">
+<button>Start KYC Verification</button>
+</a>
+
+<hr>
+
+<h3>Wallets</h3>
+
+<a href="/create_wallet">
+<button>Create Wallet</button>
+</a>
+
+{% for w in wallets %}
+
+<div class="wallet">
+
+Address: {{w.address}} <br>
+
+Balance: {{w.balance}}
+
+</div>
+
+{% endfor %}
+
+<br>
+
+<a href="/logout">Logout</a>
+
+{% endblock %}
